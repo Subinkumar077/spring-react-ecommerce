@@ -1,0 +1,74 @@
+/* ============================================
+   TYPOGRAPHY — Instrument Serif + DM Sans + JetBrains Mono
+   ============================================ */
+
+/* Google Fonts import */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ---- Mandatory heading colour rules ---- */
+.brand,
+.page-heading,
+.section-heading,
+.page-subtitle {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  font-weight: 400;
+  opacity: 1;
+}
+
+.form-label {
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  font-weight: 500;
+  opacity: 1;
+}
+
+/* ---- Brand wordmark ---- */
+.brand {
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  user-select: none;
+}
+
+.brand-period {
+  color: var(--color-accent);
+}
+
+/* ---- Headings ---- */
+.page-heading {
+  font-size: clamp(40px, 5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.page-heading .period {
+  color: var(--color-accent);
+}
+
+.section-heading {
+  font-size: clamp(24px, 3vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+/* ---- Subtitles ---- */
+.page-subtitle {
+  font-size: clamp(16px, 2vw, 20px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+/* ---- Mono (API endpoints) ---- */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 400;
+}

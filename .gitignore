@@ -1,0 +1,11 @@
+# IDEs and editor metadata
+.idea/
+*.iml
+.vscode/
+files/
+node_modules/
+dist/
+target/
+.env
+.env.*
+!.env.example
