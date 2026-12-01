@@ -1,135 +1,100 @@
-# Real-time Microservices — API workflow
+# Real-Time Microservices E-Commerce
 
-This project contains a product catalog, inventory, order service, and an API Gateway. The frontend talks to the gateway at `http://localhost:9000`; the gateway routes requests to product (`8080`), order (`8081`), and inventory (`8082`). Gateway API requests require a Keycloak bearer token.
+## Project Demo
 
-## The core relationship
+[Watch the project demonstration](https://youtu.be/Vr3aJ42pSzA)
 
-`skuCode` is the shared identifier. Product owns its name, description, and authoritative price. Inventory owns the on-hand quantity for that SKU. Order owns placed order records. Creating a catalog product does not automatically create stock: initialize stock through the Inventory page after creating the product.
+## Project Workflow
 
-## Workflow
+![Project workflow](frontend/public/project-workflow.svg)
 
-1. **Create a catalog product.** The SKU is required and must be unique.
-2. **Set the product's stock.** Inventory verifies that the SKU exists in Product, then creates or updates its on-hand quantity. This operation sets the total quantity; it does not add the submitted number to the existing total.
-3. **Check availability.** Inventory returns its current available quantity. The requested quantity is compared with it for a user-friendly result.
-4. **Place an order.** The client submits only SKU and quantity. Order reserves inventory atomically, loads the product price from Product, and persists the order. Successful reservations reduce available stock. If product lookup or order persistence fails, Order attempts to release the reservation.
-5. **View placed orders.** The Order API returns persisted orders, including the catalog price captured at order time.
+An e-commerce application built with Spring Boot microservices and a React frontend. Users can manage products, set inventory, check stock, and place orders.
 
-![E-commerce microservices workflow](frontend/public/project-workflow.svg)
+## Services
 
-## API examples
+| Component | Technology | Responsibility |
+| --- | --- | --- |
+| Frontend | React, Vite | Product, inventory, and order pages |
+| API Gateway | Spring Boot | Routes API requests and validates Keycloak access tokens |
+| Product Service | Spring Boot, MongoDB | Stores product details and prices |
+| Inventory Service | Spring Boot, PostgreSQL | Tracks available stock and reservations |
+| Order Service | Spring Boot, PostgreSQL | Places orders and coordinates stock reservations |
+| Authentication | Keycloak | Authenticates frontend users |
 
-### 1. Create a product
+The services communicate through the API Gateway. The frontend uses `http://localhost:9000`; direct service ports are listed below.
 
-```http
-POST http://localhost:9000/api/product
-Authorization: Bearer <access-token>
-Content-Type: application/json
-```
+## Order workflow
 
-```json
-{
-  "skuCode": "keyboard_001",
-  "name": "Mechanical Keyboard",
-  "description": "Wireless mechanical keyboard",
-  "price": 4499
-}
-```
+1. Create a product with a unique `skuCode`.
+2. Set the stock for that SKU in Inventory. Creating a product does not create its inventory record.
+3. Check available stock.
+4. Place an order with the SKU and quantity. Order reserves stock and gets the current price from Product.
+5. View saved orders.
 
-Returns `201 Created`, including the generated product ID and the same SKU. Missing fields or invalid prices should be rejected; duplicate SKU returns `409 Conflict`.
+The SKU is shared across Product, Inventory, and Order. A successful order reduces the available stock.
 
-### 2. Set initial or corrected stock
+## Run locally
 
-```http
-PUT http://localhost:9000/api/inventory/keyboard_001
-Authorization: Bearer <access-token>
-Content-Type: application/json
-```
+### Requirements
 
-```json
-{ "quantity": 50 }
-```
+- Java and the included Maven wrappers
+- Node.js and npm
+- Docker
+- PostgreSQL with `inventory_service` and `order_service` databases
 
-Returns the inventory record:
+### Start databases and Keycloak
 
-```json
-{ "skuCode": "keyboard_001", "availableQuantity": 50 }
-```
+Copy `.env.example` to `.env` and set local passwords. Keep `.env` private and do not commit it.
 
-`PUT` sets the absolute available quantity. Set it to `0` to mark the item out of stock. Negative values are rejected. The SKU must already exist in Product.
-
-### 3. Read stock and check whether an order quantity is available
-
-```http
-GET http://localhost:9000/api/inventory/keyboard_001
-Authorization: Bearer <access-token>
-```
-
-```json
-{ "skuCode": "keyboard_001", "availableQuantity": 50 }
-```
-
-If the UI requests 2 units, `2 <= availableQuantity` means available. The legacy boolean endpoint remains supported:
-
-```http
-GET http://localhost:9000/api/inventory?skuCode=keyboard_001&quantity=2
-```
-
-### 4. Place an order
-
-```http
-POST http://localhost:9000/api/order
-Authorization: Bearer <access-token>
-Content-Type: application/json
-```
-
-```json
-{
-  "skuCode": "keyboard_001",
-  "quantity": 2
-}
-```
-
-The request deliberately has no price field. The order service reads the price from the Product service, reserves inventory, and returns `201 Created` with the saved order. A successful reservation changes stock from 50 to 48.
-
-Expected failures use meaningful HTTP statuses: `400` for invalid input, `404` for an unknown product or stock record, `409` for insufficient stock, and `503` if a dependent service is unavailable.
-
-### 5. List orders
-
-```http
-GET http://localhost:9000/api/order
-Authorization: Bearer <access-token>
-```
-
-The response is the persisted order array. The `price` in each order is the price captured from the catalog when the order was placed.
-
-## Local startup
-
-Start the backing databases and Keycloak, then start the three services and gateway:
-
-| Service | Port | Needs |
-| --- | ---: | --- |
-| Product Service | 8080 | MongoDB |
-| Inventory Service | 8082 | PostgreSQL `inventory_service`, Product Service |
-| Order Service | 8081 | PostgreSQL `order_service`, Inventory and Product Services |
-| API Gateway | 9000 | Keycloak, all routed services |
-| Frontend | 5173 | API Gateway, Keycloak |
-
-### Local credentials
-
-Passwords are read from environment variables and are not stored in tracked configuration. Copy `.env.example` to `.env`, set unique local passwords, then start the Compose services with the root `.env` file:
+From the repository root, start Keycloak and its database, then MongoDB:
 
 ```powershell
-Copy-Item .env.example .env
 docker compose --env-file .env -f api-gateway/docker-compose.yml up -d
 docker compose --env-file .env -f product-service/docker-compose.yml up -d
 ```
 
-The inventory and order services also require `INVENTORY_DB_PASSWORD` and `ORDER_DB_PASSWORD` in the environment where each service is launched. The `.env` file is ignored by Git; do not commit real credentials.
+PostgreSQL for Inventory and Order must be running separately. Configure the databases and credentials to match each service's `application.properties`. Set `INVENTORY_DB_PASSWORD` and `ORDER_DB_PASSWORD` in the environment where the corresponding Java services run. MongoDB credentials must also match the Product Service configuration.
 
-The inventory service uses Flyway migrations. The new unique SKU index is installed by `V3__unique_inventory_sku.sql`; let Flyway complete when the service starts. Run `npm install` and `npm run dev` in `frontend` for the UI.
+Configure Keycloak with the realm `spring-microservices-security-relm` and a public client named `react-client`. Use `http://localhost:5173` as the frontend origin.
 
-## Important behavior and limitation
+### Start the services
 
-Reservation uses one conditional database update, so concurrent requests cannot both reserve the same remaining units. The order service compensates by releasing stock if catalog lookup or order persistence fails after reservation. This is a synchronous, best-effort saga: a process crash between reservation and compensation can leave stock reserved/decremented without an order. For stronger production guarantees, persist reservation/order state and use an outbox or durable saga recovery process.
+Run each command in its service directory and in a separate terminal. Start Product, Inventory, and Order before the API Gateway.
 
-Old product records with a null SKU cannot be stocked or ordered through this workflow until given a valid SKU. Existing inventory seed rows remain usable, but stock is now consumed by successful order placement.
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+| Service | Port | Directory |
+| --- | ---: | --- |
+| Product Service | 8080 | `product-service` |
+| Order Service | 8081 | `order-service` |
+| Inventory Service | 8082 | `inventory-service` |
+| API Gateway | 9000 | `api-gateway` |
+
+### Start the frontend
+
+In another terminal:
+
+```powershell
+cd frontend
+Copy-Item .env.example .env
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. The frontend environment file contains the API Gateway and Keycloak settings.
+
+## API
+
+All API requests go through the gateway and require a Keycloak bearer token.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET`, `POST` | `/api/product` | List or create products |
+| `GET` | `/api/product/{skuCode}` | Find a product by SKU |
+| `GET`, `PUT` | `/api/inventory/{skuCode}` | Read or set available stock |
+| `GET` | `/api/inventory?skuCode={skuCode}&quantity={quantity}` | Check stock availability |
+| `GET`, `POST` | `/api/order` | List orders or place an order |
+
+The API documentation is available at `http://localhost:9000/swagger-ui.html`.
