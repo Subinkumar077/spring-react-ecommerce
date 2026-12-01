@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">E-commerce microservices workflow</title>
+  <desc id="description">The admin console sends authenticated requests through the API gateway to product, inventory, and order services. Orders reserve stock, look up product details, and save the order.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#D43228"/>
+    </marker>
+    <marker id="arrow-dark" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#77766F"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#FFFFFF"/>
+
+  <text x="80" y="72" fill="#77766F" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="12" letter-spacing="2">STACK. / SYSTEM WORKFLOW</text>
+  <text x="80" y="144" fill="#101010" font-family="'Instrument Serif', Georgia, serif" font-size="58">From console to order<tspan fill="#D43228">.</tspan></text>
+  <text x="82" y="184" fill="#77766F" font-family="'DM Sans', Arial, sans-serif" font-size="17">A simple view of how the e-commerce services work together.</text>
+  <text x="1518" y="76" text-anchor="end" fill="#77766F" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="11">MICROSERVICES  /  01</text>
+  <line x1="80" y1="220" x2="1520" y2="220" stroke="#DEDED9"/>
+
+  <text x="80" y="274" fill="#77766F" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="11" letter-spacing="1.5">CLIENT</text>
+  <text x="500" y="274" fill="#77766F" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="11" letter-spacing="1.5">EDGE</text>
+  <text x="1010" y="274" fill="#77766F" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="11" letter-spacing="1.5">SERVICES</text>
+  <text x="1330" y="274" fill="#77766F" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="11" letter-spacing="1.5">DATA</text>
+
+  <rect x="80" y="310" width="270" height="180" rx="5" fill="#F7F7F4" stroke="#DEDED9"/>
+  <rect x="80" y="310" width="4" height="180" fill="#D43228"/>
+  <circle cx="112" cy="348" r="13" fill="#ECECE7"/>
+  <path d="M106 348h12M112 342v12" stroke="#101010" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="138" y="354" fill="#101010" font-family="'DM Sans', Arial, sans-serif" font-size="19" font-weight="600">Admin console</text>
+  <text x="106" y="392" fill="#77766F" font-family="'DM Sans', Arial, sans-serif" font-size="14">Products · Inventory · Orders</text>
+  <line x1="106" y1="414" x2="324" y2="414" stroke="#DEDED9"/>
+  <text x="106" y="441" fill="#101010" font-family="'DM Sans', Arial, sans-serif" font-size="13">Keycloak sign-in</text>
+  <text x="106" y="464" fill="#77766F" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10">Bearer token on API requests</text>
+
+  <path d="M350 400H500" fill="none" stroke="#D43228" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="425" y="385" text-anchor="middle" fill="#77766F" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10">HTTPS / JSON</text>
+
+  <rect x="500" y="310" width="300" height="180" rx="5" fill="#FFFFFF" stroke="#DEDED9"/>
+  <rect x="500" y="310" width="300" height="5" fill="#D43228"/>
+  <circle cx="535" cy="350" r="14" fill="#FDF2F2"/>
+  <path d="M529 350h12M535 344v12" stroke="#D43228" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="562" y="357" fill="#101010" font-family="'Instrument Serif', Georgia, serif" font-size="27">API Gateway</text>
+  <text x="526" y="393" fill="#77766F" font-family="'DM Sans', Arial, sans-serif" font-size="14">Authenticates and routes requests</text>
+  <line x1="526" y1="414" x2="774" y2="414" stroke="#DEDED9"/>
+  <text x="526" y="441" fill="#101010" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="11">JWT validation · circuit breakers</text>
+  <text x="526" y="464" fill="#77766F" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10">Fallback when a service is unavailable</text>
+
+  <path d="M800 400H920" fill="none" stroke="#D43228" stroke-width="2"/>
+  <path d="M920 354V684" fill="none" stroke="#DEDED9" stroke-width="2"/>
+  <path d="M920 354H1010M920 519H1010M920 684H1010" fill="none" stroke="#D43228" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="1010" y="290" width="280" height="128" rx="5" fill="#F7F7F4" stroke="#DEDED9"/>
+  <circle cx="1040" cy="322" r="13" fill="#ECECE7"/>
+  <path d="M1034 322h12M1040 316v12" stroke="#101010" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="1064" y="328" fill="#101010" font-family="'Instrument Serif', Georgia, serif" font-size="25">Product service</text>
+  <text x="1034" y="360" fill="#77766F" font-family="'DM Sans', Arial, sans-serif" font-size="13">Catalog and product details</text>
+  <text x="1034" y="393" fill="#101010" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10">/api/product</text>
+  <path d="M1290 354H1330" fill="none" stroke="#77766F" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <rect x="1330" y="318" width="190" height="72" rx="4" fill="#FFFFFF" stroke="#DEDED9"/>
+  <ellipse cx="1353" cy="343" rx="9" ry="4" fill="none" stroke="#77766F" stroke-width="1.4"/>
+  <path d="M1344 343v19c0 2.2 4 4 9 4s9-1.8 9-4v-19M1344 352c0 2.2 4 4 9 4s9-1.8 9-4" fill="none" stroke="#77766F" stroke-width="1.4"/>
+  <text x="1374" y="349" fill="#101010" font-family="'DM Sans', Arial, sans-serif" font-size="13" font-weight="500">Product DB</text>
+  <text x="1374" y="370" fill="#77766F" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="9">products</text>
+
+  <rect x="1010" y="455" width="280" height="128" rx="5" fill="#F7F7F4" stroke="#DEDED9"/>
+  <circle cx="1040" cy="487" r="13" fill="#ECECE7"/>
+  <path d="M1034 487h12M1040 481v12" stroke="#101010" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="1064" y="493" fill="#101010" font-family="'Instrument Serif', Georgia, serif" font-size="25">Inventory service</text>
+  <text x="1034" y="525" fill="#77766F" font-family="'DM Sans', Arial, sans-serif" font-size="13">Stock levels and reservations</text>
+  <text x="1034" y="558" fill="#101010" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10">/api/inventory</text>
+  <path d="M1290 519H1330" fill="none" stroke="#77766F" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <rect x="1330" y="483" width="190" height="72" rx="4" fill="#FFFFFF" stroke="#DEDED9"/>
+  <ellipse cx="1353" cy="508" rx="9" ry="4" fill="none" stroke="#77766F" stroke-width="1.4"/>
+  <path d="M1344 508v19c0 2.2 4 4 9 4s9-1.8 9-4v-19M1344 517c0 2.2 4 4 9 4s9-1.8 9-4" fill="none" stroke="#77766F" stroke-width="1.4"/>
+  <text x="1374" y="514" fill="#101010" font-family="'DM Sans', Arial, sans-serif" font-size="13" font-weight="500">Inventory DB</text>
+  <text x="1374" y="535" fill="#77766F" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="9">stock</text>
+
+  <rect x="1010" y="620" width="280" height="128" rx="5" fill="#FDF2F2" stroke="#E9B8B4"/>
+  <circle cx="1040" cy="652" r="13" fill="#FFFFFF"/>
+  <path d="M1034 652h12M1040 646v12" stroke="#D43228" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="1064" y="658" fill="#101010" font-family="'Instrument Serif', Georgia, serif" font-size="25">Order service</text>
+  <text x="1034" y="690" fill="#77766F" font-family="'DM Sans', Arial, sans-serif" font-size="13">Coordinates checkout</text>
+  <text x="1034" y="723" fill="#101010" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10">/api/order</text>
+  <path d="M1290 684H1330" fill="none" stroke="#77766F" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+  <rect x="1330" y="648" width="190" height="72" rx="4" fill="#FFFFFF" stroke="#DEDED9"/>
+  <ellipse cx="1353" cy="673" rx="9" ry="4" fill="none" stroke="#77766F" stroke-width="1.4"/>
+  <path d="M1344 673v19c0 2.2 4 4 9 4s9-1.8 9-4v-19M1344 682c0 2.2 4 4 9 4s9-1.8 9-4" fill="none" stroke="#77766F" stroke-width="1.4"/>
+  <text x="1374" y="679" fill="#101010" font-family="'DM Sans', Arial, sans-serif" font-size="13" font-weight="500">Order DB</text>
+  <text x="1374" y="700" fill="#77766F" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="9">orders</text>
+
+  <rect x="80" y="790" width="1440" height="150" rx="5" fill="#F7F7F4" stroke="#DEDED9"/>
+  <text x="108" y="829" fill="#101010" font-family="'Instrument Serif', Georgia, serif" font-size="28">Place an order</text>
+  <text x="108" y="855" fill="#77766F" font-family="'DM Sans', Arial, sans-serif" font-size="12">The order service coordinates these steps:</text>
+
+  <circle cx="520" cy="849" r="17" fill="#FFFFFF" stroke="#DEDED9"/>
+  <text x="520" y="853" text-anchor="middle" fill="#D43228" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10">01</text>
+  <text x="550" y="846" fill="#101010" font-family="'DM Sans', Arial, sans-serif" font-size="13" font-weight="600">Reserve stock</text>
+  <text x="550" y="867" fill="#77766F" font-family="'DM Sans', Arial, sans-serif" font-size="11">Inventory service</text>
+
+  <path d="M690 849H750" fill="none" stroke="#D43228" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="790" cy="849" r="17" fill="#FFFFFF" stroke="#DEDED9"/>
+  <text x="790" y="853" text-anchor="middle" fill="#D43228" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10">02</text>
+  <text x="820" y="846" fill="#101010" font-family="'DM Sans', Arial, sans-serif" font-size="13" font-weight="600">Look up product</text>
+  <text x="820" y="867" fill="#77766F" font-family="'DM Sans', Arial, sans-serif" font-size="11">Product service</text>
+
+  <path d="M980 849H1040" fill="none" stroke="#D43228" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="1080" cy="849" r="17" fill="#FFFFFF" stroke="#DEDED9"/>
+  <text x="1080" y="853" text-anchor="middle" fill="#D43228" font-family="'JetBrains Mono', 'Courier New', monospace" font-size="10">03</text>
+  <text x="1110" y="846" fill="#101010" font-family="'DM Sans', Arial, sans-serif" font-size="13" font-weight="600">Save order</text>
+  <text x="1110" y="867" fill="#77766F" font-family="'DM Sans', Arial, sans-serif" font-size="11">Order service</text>
+
+  <line x1="108" y1="891" x2="1492" y2="891" stroke="#DEDED9"/>
+  <circle cx="116" cy="916" r="5" fill="#D43228"/>
+  <text x="130" y="920" fill="#77766F" font-family="'DM Sans', Arial, sans-serif" font-size="12">If product lookup or order creation fails, reserved stock is released where possible.</text>
+</svg>

@@ -14,31 +14,7 @@ This project contains a product catalog, inventory, order service, and an API Ga
 4. **Place an order.** The client submits only SKU and quantity. Order reserves inventory atomically, loads the product price from Product, and persists the order. Successful reservations reduce available stock. If product lookup or order persistence fails, Order attempts to release the reservation.
 5. **View placed orders.** The Order API returns persisted orders, including the catalog price captured at order time.
 
-```mermaid
-sequenceDiagram
-    participant UI as Frontend
-    participant GW as API Gateway
-    participant P as Product Service
-    participant I as Inventory Service
-    participant O as Order Service
-
-    UI->>GW: POST /api/product (SKU and details)
-    GW->>P: Create catalog item
-    P-->>UI: 201 product with SKU
-    UI->>GW: PUT /api/inventory/{skuCode} (quantity)
-    GW->>I: Verify SKU with Product, then set stock
-    I-->>UI: Inventory record
-    UI->>GW: GET /api/inventory/{skuCode}
-    GW->>I: Read available quantity
-    I-->>UI: SKU and available quantity
-    UI->>GW: POST /api/order (SKU and quantity)
-    GW->>O: Place order
-    O->>I: Atomically reserve quantity
-    I-->>O: Updated quantity or insufficient-stock error
-    O->>P: Read authoritative product price
-    P-->>O: Product
-    O-->>UI: 201 created order
-```
+![E-commerce microservices workflow](frontend/public/project-workflow.svg)
 
 ## API examples
 
